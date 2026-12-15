@@ -36,6 +36,7 @@ EXPECTED_FIELDS = {
         "commit_runtime_update": 8,
         "abort_runtime_update": 9,
         "reset_runtime_config": 10,
+        "get_compiled_combos": 11,
     },
     "zmk.runtime_config.Response": {
         "request_id": 1,
@@ -49,6 +50,10 @@ EXPECTED_FIELDS = {
         "commit_runtime_update": 9,
         "abort_runtime_update": 10,
         "reset_runtime_config": 11,
+        "get_compiled_combos": 12,
+    },
+    "zmk.runtime_config.GetCompiledCombosResponse": {
+        "combos": 1,
     },
     "zmk.runtime_config.RuntimeConfigSnapshot": {
         "persistence_schema_version": 1,

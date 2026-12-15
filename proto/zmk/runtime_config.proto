@@ -22,6 +22,7 @@ message Request {
         CommitRuntimeUpdateRequest commit_runtime_update = 8;
         AbortRuntimeUpdateRequest abort_runtime_update = 9;
         ResetRuntimeConfigRequest reset_runtime_config = 10;
+        GetCompiledCombosRequest get_compiled_combos = 11;
     }
 }
 
@@ -40,6 +41,7 @@ message Response {
         CommitRuntimeUpdateResult commit_runtime_update = 9;
         AbortRuntimeUpdateResponse abort_runtime_update = 10;
         CommitRuntimeUpdateResult reset_runtime_config = 11;
+        GetCompiledCombosResponse get_compiled_combos = 12;
     }
 }
 
@@ -48,6 +50,25 @@ message GetRuntimeCapabilitiesRequest {}
 message GetRuntimeConfigStatusRequest {}
 
 message GetRuntimeConfigRequest {}
+
+// Lists the combos compiled into the firmware's devicetree keymap. Studio's
+// keymap API has no combos, so without this a client can only learn them from
+// the keymap source. Read-only; available when the firmware reports
+// RUNTIME_FEATURE_COMPILED_COMBO_LIST.
+message GetCompiledCombosRequest {}
+
+message GetCompiledCombosResponse {
+    // One entry per compiled combo, in firmware order. Each ComboDefinition's
+    // id is that combo's 0-based compiled index (not a runtime combo ID), its
+    // key_positions use the canonical stock position space, its layer_mask
+    // follows ComboDefinition's rule (zero means every layer), and its output
+    // is a compiled_behavior action. output is left unset when the compiled
+    // behavior has no Studio local ID.
+    // A compiled combo is listed even while the active Runtime Config
+    // generation suppresses it; clients match suppress_compiled directives
+    // against these entries themselves.
+    repeated ComboDefinition combos = 1;
+}
 
 message GetRuntimeConfigResponse {
     RuntimeConfigSnapshot snapshot = 1;
@@ -166,6 +187,7 @@ enum RuntimeFeature {
     RUNTIME_FEATURE_HOLD_TAP_QUICK_TAP = 12;
     RUNTIME_FEATURE_HOLD_TAP_REQUIRE_PRIOR_IDLE = 13;
     RUNTIME_FEATURE_COMBO_SUPPRESS_COMPILED = 14;
+    RUNTIME_FEATURE_COMPILED_COMBO_LIST = 15;
 }
 
 message RuntimeConfigSnapshot {
